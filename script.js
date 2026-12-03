@@ -18,26 +18,19 @@
      PRODUCTOS AUTOMÁTICOS: cada foto numerada que pongas junto a index.html crea un
      producto sola. Acepta .jpeg, .jpg, .png y .webp. Opcional lenceria1-2.jpeg y
      lenceria1-3.jpeg para tener galería en ese producto.
-       gift1, gift2...          -> Gift sets
+       giftsets1, giftsets2...    -> Gift sets (carpeta giftsets)
        rostro1, rostro2...      -> Face soaps
        cuerpo1, cuerpo2...      -> Body soaps
        lenceria1, lenceria2...  -> Lencería (carpeta lenceria)
        brasieles1, brasieles2... -> Brasieles (carpeta brasieles)
        blumers1, blumers2...    -> Blumeres (carpeta blumers)
-       tanga1, tanga2...        -> Tangas hilos
+       tangashilos1, tangashilos2... -> Tangas hilos (carpeta tangashilos)
        setscremas1, setscremas2... -> Cremas y lociones > Sets (carpeta setscremas)
        cremas1, cremas2...      -> Cremas y lociones > Cremas (carpeta cremas)
        splash1, splash2...      -> Cremas y lociones > Body splash (carpeta splash)
      Los números pueden saltarse hasta 2, pero si hay 3 vacíos seguidos deja de buscar. */
   var WHATSAPP = '';
-  var products = [
-    { id: 'lavanda', name: 'Lavender & oat', price: 4.5, color: '#c9b8ec', cat: 'body', isNew: false, desc: 'Gentle cold-process bar with oats and lavender.' },
-    { id: 'naranja', name: 'Orange & honey', price: 4.5, color: '#f2c96a', cat: 'body', isNew: true, desc: 'Bright citrus scent with a touch of honey.' },
-    { id: 'carbon', name: 'Charcoal & mint', price: 5, color: '#9aa8a2', cat: 'face', isNew: false, desc: 'Deep-cleansing bar with activated charcoal.' },
-    { id: 'rosa', name: 'Rose & clay', price: 5, color: '#f0b9b0', cat: 'face', isNew: true, desc: 'Soft rose clay for sensitive skin.' },
-    { id: 'cafe', name: 'Coffee & cinnamon', price: 4.75, color: '#b58f73', cat: 'body', isNew: false, desc: 'Exfoliating bar with ground coffee.' },
-    { id: 'sabila', name: 'Aloe & cucumber', price: 4.5, color: '#b8d8c3', cat: 'face', isNew: false, desc: 'Fresh and hydrating, made with aloe vera.' }
-  ];
+  var products = [];
 
   /* Datos de los gift sets. Es OPCIONAL: si una foto no tiene línea aquí,
      sale como "Gift set N" con el precio y descripción por defecto.
@@ -54,7 +47,7 @@
 
   products.forEach(function (p, i) { p.order = i; p.imgs = []; });
   var TITLES = {
-    all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets',
+    all: 'Todos los artículos', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets',
     lenceria: 'Lencería', brasieles: 'Brasieles', blumeres: 'Blumeres', tangas: 'Tangas Hilos',
     cremas: 'Cremas y Lociones', 'sets-cremas': 'Sets de Crema y Splash', 'cremas-solas': 'Cremas', splash: 'Body Splash'
   };
@@ -163,7 +156,7 @@
     return g ? g.indexOf(p.cat) > -1 : p.cat === filter;
   }
   function renderList() {
-    $('#listTitle').textContent = TITLES[filter] || 'All Soaps';
+    $('#listTitle').textContent = TITLES[filter] || 'Todos los artículos';
     var list = products.filter(inFilter);
     var s = $('#sort').value;
     if (s === 'newest') list.sort(function (a, b) { return (b.isNew - a.isNew) || (b.order - a.order); });
@@ -188,7 +181,7 @@
       slides += '<div class="gslide' + (i === 0 ? ' is-on' : '') + '">' + inner(p, i) + '</div>';
       thumbs += '<button type="button" class="thumb' + (i === 0 ? ' is-cur' : '') + '" data-a="thumb" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '">' + inner(p, i) + '</button>';
     }
-    box.innerHTML = '<div class="crumbs"><a href="#/">Home</a> / <a href="#/shop/all">All soaps</a> / <span class="cur">' + esc(p.name) + '</span></div>' +
+    box.innerHTML = '<div class="crumbs"><a href="#/">Home</a> / <a href="#/shop/all">Todos los artículos</a> / <span class="cur">' + esc(p.name) + '</span></div>' +
       '<div class="pgrid"><div><div class="gal-stage">' + slides +
       (many ? '<button type="button" class="gal-arrow gal-p" data-a="prev" aria-label="Previous">&#8249;</button><button type="button" class="gal-arrow gal-n" data-a="next" aria-label="Next">&#8250;</button>' : '') +
       '</div>' + (many ? '<div class="thumbs">' + thumbs + '</div>' : '') + '</div>' +
@@ -291,20 +284,20 @@
   var def = function (price, color, desc) { return { price: price, color: color, desc: desc }; };
   var INFO = { lenceria: {}, brasier: {}, blumer: {}, tanga: {}, setcrema: {}, crema: {}, splash: {} };
   var AUTO = [
-    ['gift', 'sets', GIFT_INFO, GIFT_DEFAULT, 'Gift set'],
+    ['giftsets', 'sets', GIFT_INFO, GIFT_DEFAULT, 'Gift set'],
     ['rostro', 'face', FACE_INFO, FACE_DEFAULT, 'Face soap'],
     ['cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Body soap'],
     ['lenceria', 'lenceria', INFO.lenceria, def(15, '#f0b9b0', 'Lencería delicada y cómoda.'), 'Lencería'],
     ['brasieles', 'brasieles', INFO.brasier, def(12, '#e6c2d0', 'Brasier cómodo con encaje suave.'), 'Brasier'],
     ['blumers', 'blumeres', INFO.blumer, def(8, '#d9c7ee', 'Blumer suave y cómodo.'), 'Blumer'],
-    ['tanga', 'tangas', INFO.tanga, def(6, '#f2c96a', 'Tanga hilo de encaje.'), 'Tanga hilo'],
+    ['tangashilos', 'tangas', INFO.tanga, def(6, '#f2c96a', 'Tanga hilo de encaje.'), 'Tanga hilo'],
     ['setscremas', 'sets-cremas', INFO.setcrema, def(18, '#b8d8c3', 'Set de crema y splash.'), 'Set crema + splash'],
     ['cremas', 'cremas-solas', INFO.crema, def(7, '#e6dac0', 'Crema corporal hidratante.'), 'Crema'],
     ['splash', 'splash', INFO.splash, def(8, '#c9b8ec', 'Body splash con aroma suave.'), 'Body splash']
   ];
 
-  /* Carpetas de fotos: lenceria/lenceria1.jpeg, brasieles/brasieles1.jpeg, blumers/blumers1.jpeg, setscremas/setscremas1.jpeg, cremas/cremas1.jpeg, splash/splash1.jpeg ... */
-  var DIRS = { lenceria: 'lenceria/', brasieles: 'brasieles/', blumers: 'blumers/', setscremas: 'setscremas/', cremas: 'cremas/', splash: 'splash/' };
+  /* Carpetas de fotos: lenceria/lenceria1.jpeg, brasieles/brasieles1.jpeg, blumers/blumers1.jpeg, setscremas/setscremas1.jpeg, cremas/cremas1.jpeg, splash/splash1.jpeg, tangashilos/tangashilos1.jpeg, giftsets/giftsets1.jpeg ... */
+  var DIRS = { lenceria: 'lenceria/', brasieles: 'brasieles/', blumers: 'blumers/', setscremas: 'setscremas/', cremas: 'cremas/', splash: 'splash/', tangashilos: 'tangashilos/', giftsets: 'giftsets/' };
   function findAuto(prefix, n) {
     var base = (DIRS[prefix] || '') + prefix + n;
     return Promise.all(GIFT_EXT.map(function (e) { return probe(base + '.' + e); })).then(function (r) {
