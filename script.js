@@ -12,7 +12,7 @@
   /* ===== CONFIGURA AQUÍ =====
      WHATSAPP: tu número con código de país, sin signos (ej. '50370001234').
      Archivos junto a index.html: hero-pc.mp4 (computadora), hero.mp4 (celular),
-     foto1.jpg..foto3.jpg, jabon1.jpg..jabon6.jpg
+     fotodelheroe/fotoheroe.jpeg (foto del hero), fotos/foto1.jpeg..foto3.jpeg (fotos debajo del hero), jabon1.jpg..jabon6.jpg
      (y opcional jabon1-2.jpg, jabon1-3.jpg para más fotos).
 
      PRODUCTOS AUTOMÁTICOS: cada foto numerada que pongas junto a index.html crea un
@@ -76,13 +76,26 @@
   hv.src = window.matchMedia('(max-width:960px)').matches ? 'hero.mp4' : 'hero-pc.mp4';
   var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
 
+  /* Foto del hero: carpeta fotodelheroe, archivo fotoheroe (.jpeg, .jpg, .png o .webp) */
+  Promise.all(GIFT_EXT.map(function (e) { return probe('fotodelheroe/fotoheroe.' + e); })).then(function (r) {
+    var src = r.filter(Boolean)[0];
+    if (!src) return;
+    var img = new Image(); img.src = src; img.alt = ''; img.className = 'hero-img';
+    var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'hero-img-bg';
+    heroBox.insertBefore(img, heroBox.firstChild);
+    heroBox.insertBefore(bg, heroBox.firstChild);
+    heroBox.classList.add('has-image');
+  });
+
   /* ---------- Photo slideshow ---------- */
   var items = $$('#photoShow .show-item'), cur = 0, timer;
   items.forEach(function (it, i) {
-    probe('foto' + (i + 1) + '.jpg').then(function (src) {
+    Promise.all(GIFT_EXT.map(function (e) { return probe('fotos/foto' + (i + 1) + '.' + e); })).then(function (r) {
+      var src = r.filter(Boolean)[0];
       if (!src) return;
       var img = new Image(); img.src = src; img.alt = ''; img.className = 'show-img';
-      var b = $('.bar', it); if (b) b.remove(); it.appendChild(img);
+      var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'show-img-bg';
+      var b = $('.bar', it); if (b) b.remove(); it.appendChild(bg); it.appendChild(img);
     });
   });
   function goShow(n) { items[cur].classList.remove('is-on'); cur = (n + items.length) % items.length; items[cur].classList.add('is-on'); }
