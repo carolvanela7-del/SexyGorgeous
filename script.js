@@ -29,7 +29,7 @@
        cremas1, cremas2...      -> Cremas y lociones > Cremas (carpeta cremas)
        splash1, splash2...      -> Cremas y lociones > Body splash (carpeta splash)
      Los números pueden saltarse hasta 2, pero si hay 3 vacíos seguidos deja de buscar. */
-  var WHATSAPP = '';
+  var WHATSAPP = '50374437974';
   var products = [];
 
   /* Datos de los gift sets. Es OPCIONAL: si una foto no tiene línea aquí,
@@ -110,6 +110,16 @@
     if (f) f.qty++; else cart.push({ id: id, qty: 1 });
     save();
   }
+  /* Enlace a WhatsApp: con productos manda el pedido; sin productos manda un saludo general */
+  function waUrl() {
+    var lines = cart.filter(function (x) { return find(x.id); }).map(function (x) {
+      var p = find(x.id); return '- ' + x.qty + ' x ' + p.name + ' (' + money(p.price * x.qty) + ')';
+    });
+    var txt = lines.length
+      ? 'Hola, quiero hacer este pedido en Sexy Gorgeous:\n' + lines.join('\n') + '\nTotal: ' + money(total()) + '\n\n¿Me confirman disponibilidad y forma de pago?'
+      : 'Hola, quiero hacer un pedido en Sexy Gorgeous. ¿Me pueden ayudar?';
+    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
+  }
   function renderCart() {
     var box = $('#cart');
     /* Los productos automáticos se cargan después; hasta entonces no se borra nada del carrito */
@@ -117,30 +127,23 @@
     if (giftsReady) cart = shown;
     if (!shown.length) {
       box.className = 'cart';
-      box.innerHTML = '<h1>Your cart</h1><p>Your cart is empty.</p><a class="btn" href="#/shop/all">Continue shopping</a>';
+      box.innerHTML = '<h1>Tu carrito</h1><p>Tu carrito está vacío.</p><div class="cart-empty-actions"><a class="btn" href="#/shop/all">Seguir comprando</a><a class="btn" href="' + waUrl() + '" target="_blank" rel="noopener">Ordenar por WhatsApp</a></div>';
       return;
     }
     box.className = 'cart has-items';
-    box.innerHTML = '<div class="cart-full"><h1>Your cart</h1><ul class="cart-list">' + shown.map(function (x) {
+    box.innerHTML = '<div class="cart-full"><h1>Tu carrito</h1><ul class="cart-list">' + shown.map(function (x) {
       var p = find(x.id);
       return '<li class="cart-row" data-id="' + esc(p.id) + '"><a class="cart-thumb" href="#/product/' + esc(p.id) + '">' + inner(p) + '</a>' +
         '<div class="cart-info"><a href="#/product/' + esc(p.id) + '">' + esc(p.name) + '</a><small>' + money(p.price) + '</small></div>' +
-        '<div class="qty"><button type="button" data-a="dec" aria-label="Less">−</button><span>' + x.qty + '</span><button type="button" data-a="inc" aria-label="More">+</button></div>' +
-        '<span class="cart-price">' + money(p.price * x.qty) + '</span><button type="button" class="cart-del" data-a="del" aria-label="Remove">✕</button></li>';
+        '<div class="qty"><button type="button" data-a="dec" aria-label="Menos">−</button><span>' + x.qty + '</span><button type="button" data-a="inc" aria-label="Más">+</button></div>' +
+        '<span class="cart-price">' + money(p.price * x.qty) + '</span><button type="button" class="cart-del" data-a="del" aria-label="Quitar">✕</button></li>';
     }).join('') + '</ul><div class="cart-total"><b>Total</b><b>' + money(total()) + '</b></div>' +
-      (count() >= 3 ? '<p class="form-msg">Free shipping applied 🎉</p>' : '<p class="form-msg">Add ' + (3 - count()) + ' more for free shipping.</p>') +
-      '<div class="cart-actions"><a class="link" href="#/shop/all">Continue shopping</a><button class="btn" type="button" data-a="pay">Order via WhatsApp</button></div>' +
-      '<p class="form-msg" id="cartMsg" role="status" aria-live="polite"></p></div>';
+      (count() >= 4 ? '<p class="form-msg">Envío gratis aplicado 🎉</p>' : '<p class="form-msg">Agrega ' + (4 - count()) + ' más para envío gratis.</p>') +
+      '<div class="cart-actions"><a class="link" href="#/shop/all">Seguir comprando</a><a class="btn" href="' + waUrl() + '" target="_blank" rel="noopener">Ordenar por WhatsApp</a></div></div>';
   }
   $('#cart').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]'); if (!b) return;
     var a = b.dataset.a;
-    if (a === 'pay') {
-      if (!WHATSAPP) { $('#cartMsg').textContent = 'Set your WhatsApp number in script.js (WHATSAPP variable).'; return; }
-      var txt = 'Hello, I would like to order:\n' + cart.filter(function (x) { return find(x.id); }).map(function (x) { var p = find(x.id); return '- ' + x.qty + ' x ' + p.name + ' (' + money(p.price * x.qty) + ')'; }).join('\n') + '\nTotal: ' + money(total());
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-      return;
-    }
     var row = b.closest('.cart-row'); if (!row) return;
     var it = cart.filter(function (x) { return x.id === row.dataset.id; })[0];
     if (a === 'inc') it.qty++; else if (a === 'dec') it.qty = Math.max(1, it.qty - 1); else cart.splice(cart.indexOf(it), 1);

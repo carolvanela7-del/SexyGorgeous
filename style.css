@@ -114,6 +114,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .cart-total{display:flex;justify-content:space-between;margin-top:22px}
 .cart-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
 .link{color:var(--accent);font-size:13px}
+.cart-empty-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
 
 /* About / cuenta */
 .info{padding:44px 20px 110px}
