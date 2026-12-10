@@ -25,9 +25,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .form-msg{min-height:1.2em;margin:10px 0 0;font-size:13px;color:var(--accent)}
 
 /* Hero: foto de fondo (computadora) y otra para celular */
-#heroBox{background:var(--soft) url(foto-pc.jpg) center/cover no-repeat}
+#heroBox{background:var(--soft) url("foto-pc.jpg/fotoheroe.jpeg") center/cover no-repeat}
 #heroBox::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,.05) 55%)}
-@media (max-width:600px){#heroBox{background-image:url(foto-movil.jpg)}}
+@media (max-width:600px){#heroBox{background-image:url("foto-movil.jpg/zapia_image (2).png")}}
 .hero{position:relative;min-height:calc(100svh - 120px);overflow:hidden;background:var(--soft);color:#fff}
 .copy{position:absolute;z-index:2;left:0;right:0;bottom:12%;padding:0 20px;text-align:center;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .copy h1{margin:0 auto;max-width:14ch;font:400 clamp(38px,7vw,92px)/1.05 "Noto Serif",Georgia,serif}
