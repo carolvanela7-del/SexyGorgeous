@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Figtree:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="announce">Bienvenido, envio gratis apartir de 2 trajes de lenceria todo lo demas 4 pedidos en adelante  </div>
@@ -17,47 +17,23 @@
   <a class="logo" href="#/" aria-label="Inicio">Sexy Gorgeous</a>
   <nav id="nav" aria-label="Main">
     <a class="nav-link" href="#/">HOME</a>
-    <div class="has-menu">
-      <a class="nav-link" href="#/shop/all">SHOP</a>
-      <ul class="dropdown">
-        <li><a href="#/shop/all">Todos los artículos</a></li>
-        <li><a href="#/shop/new">New arrivals</a></li>
-        <li><a href="#/shop/lenceria">Lencería</a></li>
-        <li><a href="#/shop/brasieles">Brasieles</a></li>
-        <li><a href="#/shop/blumeres">Blumeres</a></li>
-        <li><a href="#/shop/tangas">Tangas hilos</a></li>
-        <li class="has-sub">
-          <a href="#/shop/cremas">Cremas y lociones</a>
-          <ul class="submenu">
-            <li><a href="#/shop/sets-cremas">Sets (crema + splash)</a></li>
-            <li><a href="#/shop/cremas-solas">Cremas</a></li>
-            <li><a href="#/shop/splash">Body splash</a></li>
-          </ul>
-        </li>
-        <li><a href="#/shop/sets">Gift sets</a></li>
-      </ul>
-    </div>
+    <a class="nav-link" href="#/shop/new">NEW ARRIVALS</a>
+    <a class="nav-link" href="#/shop/lenceria">LENCERÍA</a>
     <a class="nav-link" href="#/about">ABOUT US</a>
-    <a class="nav-link" href="#/account/register">CREATE ACCOUNT</a>
   </nav>
   <a class="cart-link" href="#/cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
 </header>
 
 <!-- Home -->
 <div id="home">
-  <!-- Los .mp4 van sueltos junto a este index.html: hero-pc.mp4 (computadora) y hero.mp4 (celular) -->
+  <!-- Foto de arriba: foto-pc.jpg (computadora) y foto-movil.jpg (celular), junto a este index.html -->
   <section class="hero" id="heroBox" aria-label="Welcome">
-    <div class="vid-bg" aria-hidden="true"></div>
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
     <div class="copy">
       <h1>Sexy Gorgeous</h1>
       <p>mirate como una manzana acaramelada, deseada</p>
       <a class="btn" href="#/shop/all">Shop Sexy Gorgeous</a>
     </div>
   </section>
-
-  <!-- Foto suelta SOLO para celular: foto-movil.jpg va en la misma carpeta que este index.html -->
-  <img class="foto-movil" src="foto-movil.jpg" alt="Sexy Gorgeous">
 
   <!-- Fotos pasando: foto1.jpg ... foto3.jpg (si no existen se ve el jabón de reemplazo) -->
   <section class="hero slides" id="photoShow" aria-roledescription="carousel" aria-label="Photos">
@@ -95,29 +71,15 @@
   </section>
 </main>
 
-<!-- Crear cuenta -->
-<main class="info" id="register" hidden>
-  <h1 class="list-title">Create account</h1>
-  <form class="form" id="regForm" novalidate>
-    <label for="rFirst">First name</label><input id="rFirst" type="text" autocomplete="given-name">
-    <label for="rLast">Last name</label><input id="rLast" type="text" autocomplete="family-name">
-    <label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email">
-    <label for="rPass">Password</label><input id="rPass" type="password" autocomplete="new-password">
-    <p class="form-msg" id="regMsg" role="status" aria-live="polite"></p>
-    <button type="submit" class="btn">Create</button>
-  </form>
-</main>
-
 <footer class="site-footer">
   <section class="foot-main">
     <div>
-      <h3>NEWSLETTER</h3>
-      <p>Sign up for new scents, offers and more.</p>
-      <form id="newsForm" novalidate>
-        <input type="email" id="nEmail" placeholder="Your email" aria-label="Your email" autocomplete="email">
-        <button type="submit" class="btn">Subscribe</button>
-        <p class="form-msg" id="newsMsg" role="status" aria-live="polite"></p>
-      </form>
+      <h3>CONTACTO</h3>
+      <p>Escríbenos por WhatsApp o por correo electrónico y te ayudamos con tu pedido.</p>
+      <div class="contact-actions">
+        <a class="btn" href="https://wa.me/50374437974?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20Sexy%20Gorgeous" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn" href="mailto:gorgeous@gmail.com">Enviar correo</a>
+      </div>
     </div>
     <div>
       <h3>INFORMATION</h3>
@@ -128,6 +90,6 @@
   <p class="copy-line">© 2026, <a href="#/">Sexy Gorgeous</a></p>
 </footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

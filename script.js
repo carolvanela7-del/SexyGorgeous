@@ -17,44 +17,17 @@
      Para poner precio o descripción usa: { name: 'Conjunto Noir', price: 25, desc: 'Texto' }
      Si una foto no tiene nombre aquí, sale con nombre genérico. */
   var NOMBRES = {
-    lenceria: ['Conjunto Noir', 'Body Medianoche', 'Set Elegance', 'Body Venus'],
-    brasieles: [],
-    blumers: [],
-    tangashilos: [],
-    setscremas: [],
-    cremas: [],
-    splash: [],
-    giftsets: [
-      { name: 'Trio gift set', price: 12, desc: 'Three of our favorite bars in a gift box.' },
-      { name: 'Relax gift set', price: 15, desc: 'Soaps and treats in a cozy gift basket.' },
-      { name: 'Sweet gift box', price: 18, isNew: true, desc: 'Handmade soaps, body lotion and chocolates in a pink box.' }
-    ],
-    rostro: [],
-    cuerpo: []
+    lenceria: ['Conjunto Noir', 'Body Medianoche', 'Set Elegance', 'Body Venus']
   };
 
   /* prefijo de foto, categoría, [precio, color, descripción], texto si no tiene nombre */
   var AUTO = [
-    ['giftsets', 'sets', [15, '#d9c7ee', 'A handmade gift set with our soaps.'], 'Gift set'],
-    ['rostro', 'face', [5, '#f0b9b0', 'A gentle handmade soap for your face.'], 'Face soap'],
-    ['cuerpo', 'body', [4.5, '#c9b8ec', 'A handmade soap for your body.'], 'Body soap'],
-    ['lenceria', 'lenceria', [15, '#f0b9b0', 'Lencería delicada y cómoda.'], 'Lencería'],
-    ['brasieles', 'brasieles', [12, '#e6c2d0', 'Brasier cómodo con encaje suave.'], 'Brasier'],
-    ['blumers', 'blumeres', [8, '#d9c7ee', 'Blumer suave y cómodo.'], 'Blumer'],
-    ['tangashilos', 'tangas', [6, '#f2c96a', 'Tanga hilo de encaje.'], 'Tanga hilo'],
-    ['setscremas', 'sets-cremas', [18, '#b8d8c3', 'Set de crema y splash.'], 'Set crema + splash'],
-    ['cremas', 'cremas-solas', [7, '#e6dac0', 'Crema corporal hidratante.'], 'Crema'],
-    ['splash', 'splash', [8, '#c9b8ec', 'Body splash con aroma suave.'], 'Body splash']
+    ['lenceria', 'lenceria', [15, '#f0b9b0', 'Lencería delicada y cómoda.'], 'Lencería']
   ];
-  var DIRS = { lenceria: 'lenceria/', brasieles: 'brasieles/', blumers: 'blumers/', setscremas: 'setscremas/', cremas: 'cremas/', splash: 'splash/', tangashilos: 'tangashilos/', giftsets: 'giftsets/' };
+  var DIRS = { lenceria: 'lenceria/' };
   var EXT = ['jpeg', 'jpg', 'png', 'webp'];
   var products = [], giftsReady = false;
-  var TITLES = {
-    all: 'Todos los artículos', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets',
-    lenceria: 'Lencería', brasieles: 'Brasieles', blumeres: 'Blumeres', tangas: 'Tangas Hilos',
-    cremas: 'Cremas y Lociones', 'sets-cremas': 'Sets de Crema y Splash', 'cremas-solas': 'Cremas', splash: 'Body Splash'
-  };
-  var GROUPS = { cremas: ['sets-cremas', 'cremas-solas', 'splash'] };
+  var TITLES = { all: 'Todos los artículos', 'new': 'New Arrivals', lenceria: 'Lencería' };
   var IMG_STYLE = 'width:100%;height:100%;object-fit:cover;display:block';
 
   function probe(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(src); }; i.onerror = function () { r(null); }; i.src = src; }); }
@@ -63,19 +36,6 @@
       : '<div class="bar" style="--c:' + esc(p.color) + '" role="img" aria-label="' + esc(p.name) + '"></div>';
   }
   function find(id) { return products.filter(function (p) { return p.id === id; })[0]; }
-
-  /* ---------- Hero ---------- */
-  var heroBox = $('#heroBox'), hv = $('#heroVideo');
-  hv.addEventListener('playing', function () { heroBox.classList.add('has-video'); });
-  hv.addEventListener('error', function () { heroBox.classList.remove('has-video'); });
-  hv.src = window.matchMedia('(max-width:960px)').matches ? 'hero.mp4' : 'hero-pc.mp4';
-  var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
-  Promise.all(EXT.map(function (e) { return probe('fotodelheroe/fotoheroe.' + e); })).then(function (r) {
-    var src = r.filter(Boolean)[0]; if (!src) return;
-    var img = new Image(); img.src = src; img.alt = ''; img.className = 'hero-img';
-    heroBox.insertBefore(img, heroBox.firstChild);
-    heroBox.classList.add('has-image');
-  });
 
   /* ---------- Fotos pasando ---------- */
   var items = $$('#photoShow .show-item'), cur = 0, timer;
@@ -144,8 +104,7 @@
   function inFilter(p) {
     if (filter === 'all') return true;
     if (filter === 'new') return p.isNew;
-    var g = GROUPS[filter];
-    return g ? g.indexOf(p.cat) > -1 : p.cat === filter;
+    return p.cat === filter;
   }
   function renderList() {
     $('#listTitle').textContent = TITLES[filter] || 'Todos los artículos';
@@ -194,38 +153,19 @@
     else if (a === 'add') { addToCart(cp.id); b.textContent = 'Added ✓'; setTimeout(function () { b.textContent = 'Add to cart'; }, 1200); }
   });
 
-  /* ---------- Formularios ---------- */
-  var okEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-  $('#regForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = $('#rFirst').value.trim(), l = $('#rLast').value.trim(), em = $('#rEmail').value.trim(), pw = $('#rPass').value, m = $('#regMsg');
-    if (!f || !l) { m.textContent = 'Please enter your first and last name.'; return; }
-    if (!okEmail(em)) { m.textContent = 'Please enter a valid email.'; return; }
-    if (pw.length < 6) { m.textContent = 'Password must be at least 6 characters.'; return; }
-    LS.set('sexygeorges_user', { first: f, last: l, email: em });
-    m.textContent = 'Welcome, ' + f + '! Your account was created.'; this.reset();
-  });
-  $('#newsForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = $('#nEmail').value.trim(), m = $('#newsMsg');
-    if (!okEmail(v)) { m.textContent = 'Please enter a valid email.'; return; }
-    m.textContent = 'Thanks for subscribing!'; this.reset();
-  });
-
   /* ---------- Menú ---------- */
   var nav = $('#nav'), mb = $('#menuBtn');
   mb.addEventListener('click', function () { var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
 
   /* ---------- Router ---------- */
-  var V = { home: $('#home'), products: $('#products'), productView: $('#productView'), cart: $('#cart'), about: $('#about'), register: $('#register') };
+  var V = { home: $('#home'), products: $('#products'), productView: $('#productView'), cart: $('#cart'), about: $('#about') };
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/'), name = 'home';
     if (parts[0] === 'shop') { name = 'products'; filter = TITLES[parts[1]] ? parts[1] : 'all'; renderList(); }
     else if (parts[0] === 'product') { name = 'productView'; renderProduct(parts[1]); }
     else if (parts[0] === 'cart') { name = 'cart'; renderCart(); }
     else if (parts[0] === 'about') name = 'about';
-    else if (parts[0] === 'account') name = 'register';
     Object.keys(V).forEach(function (k) { V[k].hidden = k !== name; });
     window.scrollTo(0, 0);
   }
