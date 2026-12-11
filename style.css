@@ -356,6 +356,57 @@ nav {
 }
 
 .card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* [GALERÍA] Capa invisible encima de la foto: al tocarla abre el producto */
+.card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* [GALERÍA] Flechas < > para pasar las fotos de la modelo.
+   Ahora siempre se ven: círculo blanco con la flecha oscura,
+   para que se noten sobre cualquier foto. */
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: #222;
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+  cursor: pointer;
+}
+
+.arrow--prev {
+  left: 8px;
+}
+
+.arrow--next {
+  right: 8px;
+}
+
+.arrow:hover {
+  background: #fff;
+  color: var(--accent);
+}
+
+/* Nombre y precio debajo de la foto (es un enlace) */
+.card-meta {
+  display: block;
   color: inherit;
   text-decoration: none;
 }
@@ -393,7 +444,8 @@ nav {
   color: var(--mut);
 }
 
-.card:hover .card-name {
+.card:hover .card-name,
+.card:focus-within .card-name {
   color: var(--accent);
 }
 

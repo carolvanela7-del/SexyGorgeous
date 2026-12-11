@@ -67,6 +67,12 @@
   /* NOMBRES DE TUS PRODUCTOS
      El primer nombre es para la foto 1, el segundo para la foto 2, etc.
      (lenceria1.jpeg = primer nombre). En la página solo se ve el nombre.
+     FOTOS DE LA MODELO: cada producto puede tener hasta 4 fotos que se ven pasando.
+       lenceria1.jpeg   = foto principal
+       lenceria1-2.jpeg = segunda foto (se ve con las flechas)
+       lenceria1-3.jpeg = tercera foto
+       lenceria1-4.jpeg = cuarta foto
+     (usa la misma extensión que la foto principal) 
      Para poner precio o descripción usa: { name: 'Conjunto Noir', price: 25, desc: 'Texto' }
      Si una foto no tiene nombre aquí, sale con nombre genérico. */
   var NOMBRES = {
@@ -393,13 +399,52 @@
       list.sort(function (a, b) { return b.price - a.price; });
     }
 
+    // [GALERÍA] Cada tarjeta ahora puede tener varias fotos de la modelo.
+    // Las flechas < > pasan las fotos una por una (el cursor ya no cambia la foto).
     $('#grid').innerHTML = list.map(function (p) {
-      return '<a class="card" href="#/product/' + esc(p.id) + '">' +
-        '<div class="card-img"><div class="slide is-on">' + inner(p) + '</div></div>' +
-        '<span class="card-name">' + esc(p.name) + '</span>' +
-        '<span class="card-price">' + money(p.price) + '</span>' +
-      '</a>';
+      var n = Math.max(1, p.imgs.length);
+      var many = p.imgs.length > 1;
+      var slides = '';
+
+      for (var i = 0; i < n; i++) {
+        slides += '<div class="slide' + (i === 0 ? ' is-on' : '') + '">' + inner(p, i) + '</div>';
+      }
+
+      return '<article class="card">' +
+        '<div class="card-img">' + slides +
+          // Capa invisible: al tocar la foto abre el producto
+          '<a class="card-hit" href="#/product/' + esc(p.id) + '" aria-label="' + esc(p.name) + '"></a>' +
+          (many
+            ? '<button type="button" class="arrow arrow--prev" data-a="cprev" aria-label="Foto anterior">&#8249;</button>' +
+              '<button type="button" class="arrow arrow--next" data-a="cnext" aria-label="Foto siguiente">&#8250;</button>'
+            : '') +
+        '</div>' +
+        '<a class="card-meta" href="#/product/' + esc(p.id) + '">' +
+          '<span class="card-name">' + esc(p.name) + '</span>' +
+          '<span class="card-price">' + money(p.price) + '</span>' +
+        '</a>' +
+      '</article>';
     }).join('');
+
+    // [GALERÍA] Activa el cambio de fotos en cada tarjeta
+    $$('#grid .card').forEach(function (card) {
+      var slides = $$('.slide', card);
+      if (slides.length < 2) return;
+
+      var idx = 0;
+
+      // Muestra la foto número n de esta tarjeta
+      function showSlide(n) {
+        idx = (n + slides.length) % slides.length;
+        slides.forEach(function (x, k) { x.classList.toggle('is-on', k === idx); });
+      }
+
+      // [GALERÍA] Las fotos cambian SOLO con las flechas (no al pasar el cursor).
+
+      // Flechas < y >
+      $('.arrow--prev', card).addEventListener('click', function () { showSlide(idx - 1); });
+      $('.arrow--next', card).addEventListener('click', function () { showSlide(idx + 1); });
+    });
 
     $('#empty').hidden = list.length > 0;
   }
@@ -615,12 +660,16 @@
       var main = results.filter(Boolean)[0];
       if (!main) return null;
 
-      var ext = main.split('.').pop();
-
-      return Promise.all([
-        probe(base + '-2.' + ext),
-        probe(base + '-3.' + ext)
-      ]).then(function (extra) {
+      // [GALERÍA] Busca las fotos extra: -2, -3 y -4 (hasta 4 fotos por producto).
+      // Prueba TODAS las extensiones (jpeg, jpg, png, webp) para cada una,
+      // así no importa si la foto extra tiene otra extensión que la principal.
+      return Promise.all([2, 3, 4].map(function (k) {
+        return Promise.all(EXT.map(function (e) {
+          return probe(base + '-' + k + '.' + e);
+        })).then(function (found) {
+          return found.filter(Boolean)[0] || null;
+        });
+      })).then(function (extra) {
         return [main].concat(extra.filter(Boolean));
       });
     });
