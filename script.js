@@ -215,6 +215,12 @@
     var badge = $('#cartCount');
     badge.textContent = count();
     badge.hidden = !count();
+
+    // [WHATSAPP FOOTER] El botón "Ordenar por WhatsApp" del footer (id="footWa")
+    // se actualiza cada vez que cambia el carrito, para que mande el pedido
+    // completo (productos, tallas y fotos) igual que el botón del carrito.
+    var footWa = $('#footWa');
+    if (footWa) footWa.href = waUrl();
   }
 
   // [TALLAS] addToCart ahora recibe también la talla.

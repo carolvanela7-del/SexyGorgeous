@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Figtree:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<!-- Versión subida (v=11) para que el navegador cargue el CSS nuevo -->
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div class="announce">Bienvenido, envio gratis apartir de 2 productos.  </div>
@@ -77,7 +78,10 @@
       <h3>CONTACTO</h3>
       <p>Escríbenos por WhatsApp o por correo electrónico y te ayudamos con tu pedido.</p>
       <div class="contact-actions">
-        <a class="btn" href="https://wa.me/50374437974?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20Sexy%20Gorgeous" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <!-- CAMBIO: ahora dice "Ordenar por WhatsApp" y tiene id="footWa".
+             El script.js le pone el link con el pedido completo (productos, tallas y fotos).
+             El href de aquí solo se usa si el script no carga. -->
+        <a class="btn" id="footWa" href="https://wa.me/50374437974?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Sexy%20Gorgeous" target="_blank" rel="noopener">Ordenar por WhatsApp</a>
         <a class="btn" href="mailto:gorgeous@gmail.com">Enviar correo</a>
       </div>
     </div>
@@ -90,6 +94,7 @@
   <p class="copy-line">© 2026, <a href="#/">Sexy Gorgeous</a></p>
 </footer>
 
-<script src="script.js?v=7"></script>
+<!-- Versión subida (v=8) para que el navegador cargue el JS nuevo -->
+<script src="script.js?v=8"></script>
 </body>
 </html>
